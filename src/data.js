@@ -18,7 +18,8 @@ const IMG = {
   beach: U('photo-1507525428034-b723cf961d3e'),
 }
 
-export const HERO_IMG = IMG.beach
+export const FOUNDED = 2010
+export const YEARS = new Date().getFullYear() - FOUNDED
 
 export const REGIONS = {
   europe: { ru: 'Европа', uz: 'Yevropa' },
@@ -34,10 +35,10 @@ export const COUNTRIES = [
   { slug: 'maldives', region: 'asia', price: 'от 890 €', img: IMG.maldives, name: { ru: 'Мальдивы', uz: 'Maldiv orollari' }, desc: { ru: 'Бунгало над водой, дайвинг и белый песок атоллов.', uz: 'Suv ustidagi bungalo, daiving va atolllarning oq qumli plyajlari.' } },
   { slug: 'singapore', region: 'asia', price: 'от 430 €', img: IMG.singapore, name: { ru: 'Сингапур', uz: 'Singapur' }, desc: { ru: 'Город будущего: Марина-Бэй, сады Gardens by the Bay и Сентоса.', uz: 'Kelajak shahri: Marina Bay, Gardens by the Bay va Sentosa.' } },
   { slug: 'malaysia', region: 'asia', price: 'от 480 €', img: IMG.city, name: { ru: 'Малайзия', uz: 'Malayziya' }, desc: { ru: 'Куала-Лумпур, острова Лангкави и Борнео.', uz: 'Kuala-Lumpur, Langkavi va Borneo orollari.' } },
-  { slug: 'china', region: 'asia', price: 'от 560 €', img: IMG.wall, name: { ru: 'Китай', uz: 'Xitoy' }, desc: { ru: 'Пекин и Шанхай, Великая стена и Гонконг.', uz: 'Pekin va Shanchay, Buyuk devor va Gonkong.' } },
-  { slug: 'india', region: 'asia', price: 'от 490 €', img: IMG.taj, name: { ru: 'Индия', uz: 'Hindiston' }, desc: { ru: 'Золотой треугольник: Дели, Агра и Джайпур, Гоа.', uz: 'Oltin uchburchak: Dehli, Agra va Jaypur, Goа.' } },
+  { slug: 'china', region: 'asia', price: 'от 560 €', img: IMG.wall, name: { ru: 'Китай', uz: 'Xitoy' }, desc: { ru: 'Пекин и Шанхай, Великая стена и Гонконг.', uz: 'Pekin va Shanxay, Buyuk devor va Gonkong.' } },
+  { slug: 'india', region: 'asia', price: 'от 490 €', img: IMG.taj, name: { ru: 'Индия', uz: 'Hindiston' }, desc: { ru: 'Золотой треугольник: Дели, Агра и Джайпур, Гоа.', uz: 'Oltin uchburchak: Dehli, Agra va Jaypur, Goa.' } },
   { slug: 'issyk-kul', region: 'asia', price: 'от 250 $', img: IMG.caucasus, name: { ru: 'Иссык-куль', uz: "Issiqko'l" }, desc: { ru: 'Горное озеро Кыргызстана: пляжи, санатории и свежий воздух.', uz: "Qirg'iziston tog' ko'li: plyajlar, sanatoriylar va toza havo." } },
-  { slug: 'france', region: 'europe', price: 'от 590 €', img: IMG.paris, name: { ru: 'Франция', uz: 'Fransiya' }, desc: { ru: 'Париж и замки Луары, Нормандия и Лазурный берег.', uz: 'Parij va Luara qal’alari, Normandiya va Oq dengiz sohili.' } },
+  { slug: 'france', region: 'europe', price: 'от 590 €', img: IMG.paris, name: { ru: 'Франция', uz: 'Fransiya' }, desc: { ru: 'Париж и замки Луары, Нормандия и Лазурный берег.', uz: 'Parij va Luara qal’alari, Normandiya va Lazur sohili.' } },
   { slug: 'italy', region: 'europe', price: 'от 690 €', img: IMG.venice, name: { ru: 'Италия', uz: 'Italiya' }, desc: { ru: 'Рим, Венеция и Флоренция, Тоскана и Амальфитанское побережье.', uz: 'Rim, Venetsiya va Florensiya, Toskana va Amalfi sohili.' } },
   { slug: 'spain', region: 'europe', price: 'от 640 €', img: IMG.beach, name: { ru: 'Испания', uz: 'Ispaniya' }, desc: { ru: 'Барселона, Мадрид и пляжи Коста-Бланка.', uz: 'Barselona, Madrid va Kosta-Blanka plyajlari.' } },
   { slug: 'czech', region: 'europe', price: 'от 520 €', img: IMG.city, name: { ru: 'Чехия', uz: 'Chexiya' }, desc: { ru: 'Прага, Карловы Вары и средневековые замки.', uz: "Praga, Karlovi Vari va o'rta asr qal'alari." } },
@@ -53,22 +54,17 @@ export const COUNTRIES = [
 
 export const POPULAR = ['turkey', 'thailand', 'uae', 'indonesia', 'maldives', 'singapore']
 
-export const CRUISES = {
-  ru: 'Морские круизы по Средиземному морю и Персидскому заливу. Подберём каюту под ваш бюджет — от внутренних до люксов с балконом.',
-  uz: "O'rta dengiz va Fors ko'rfazi bo'ylab kruizlar. Byudjetingizga mos kabinani tanlaymiz — ichki kabinadan balkonli lyuksagacha.",
-}
-
 export const REVIEWS = [
-  { name: 'Дилнош / Dilnoza', text: { ru: 'Летали семьёй в Турцию. Подобрали отель быстрее, чем я успела дочитать отзывы — всё чётко, трансфер, никаких сюрпризов в чеке.', uz: "Oilamiz bilan Turkiyaga uchdik. Mehmonxonani tez tanlab berdilar — transfer, hech qanday kutilmagan to'lovlar yo'q." } },
+  { name: 'Дилноза / Dilnoza', text: { ru: 'Летали семьёй в Турцию. Подобрали отель быстрее, чем я успела дочитать отзывы — всё чётко, трансфер, никаких сюрпризов в чеке.', uz: "Oilamiz bilan Turkiyaga uchdik. Mehmonxonani tez tanlab berdilar — transfer, hech qanday kutilmagan to'lovlar yo'q." } },
   { name: 'Тимур / Temur', text: { ru: 'Брали шенген через них в прошлый раз и сразу тур в Италию. Менеджер вёл за руку на каждом шаге. Однозначно вернусь.', uz: 'Shengen vizani ular orqali oldim va darhol Italiyaga tur. Menejer har qadamda yordam berdi. Yana murojaat qilaman.' } },
-  { name: 'Марина / Marina', text: { ru: 'Мальдивы — медовый месяц. Подобрали остров под бюджет, который казался нереальным. Спасибо за честность по ценам!', uz: 'Maldiv orollari — asal oyi. Kannotaylmagan byudjetga mos orol tanlab berdilar. Halol narxlar uchun rahmat!' } },
+  { name: 'Марина / Marina', text: { ru: 'Мальдивы — медовый месяц. Подобрали остров под бюджет, который казался нереальным. Спасибо за честность по ценам!', uz: 'Maldiv orollari — asal oyi. Imkonsiz tuyulgan byudjetga mos orol tanlab berdilar. Halol narxlar uchun rahmat!' } },
   { name: 'Азиз / Aziz', text: { ru: 'Горящий тур в ОАЭ за день до вылета — реальность. Всё организовали за сутки, экономия вышла почти треть бюджета.', uz: 'Uchishdan bir kun oldin BAAga arzon tur — haqiqat. Bir sutkada tashkil berdilar, byudjetdan deyarli uchdan birini tejadim.' } },
 ]
 
 export const WHY = [
-  { n: '01', ru: { t: 'Честные цены', d: 'Итоговая стоимость известна до оплаты. Никаких доплат «по приезду» и скрытых наценок.' }, uz: { t: "Halol narxlar", d: "To'lovdan oldin yakuniy summa ma'lum. Qo'shimcha to'lovlar va yashirin usteqmlar yo'q." } },
+  { n: '01', ru: { t: 'Честные цены', d: 'Итоговая стоимость известна до оплаты. Никаких доплат «по приезду» и скрытых наценок.' }, uz: { t: "Halol narxlar", d: "To'lovdan oldin yakuniy summa ma'lum. Qo'shimcha to'lovlar va yashirin ustamalar yo'q." } },
   { n: '02', ru: { t: 'Подбор под бюджет', d: 'Находим вариант под ваш бюджет: от экономных туров до премиального отдыха.' }, uz: { t: 'Byudjetga mos tanlov', d: 'Har qanday byudjetga mos variant topamiz: iqtisodiy turdan premium dam olishgacha.' } },
-  { n: '03', ru: { t: 'Поддержка 24/7', d: 'На связи в Telegram в любой точке планета — до вылета, в поездке и после возвращения.' }, uz: { t: "24/7 qo'llab-quvvatlash", d: "Telegramda har doim aloqadamiz — uchishgacha, safarda va qaytishdan keyin." } },
+  { n: '03', ru: { t: 'Поддержка 24/7', d: 'На связи в Telegram в любой точке планеты — до вылета, в поездке и после возвращения.' }, uz: { t: "24/7 qo'llab-quvvatlash", d: "Telegramda har doim aloqadamiz — uchishgacha, safarda va qaytishdan keyin." } },
   { n: '04', ru: { t: 'Визы и документы', d: 'Поможем с шенгеном, анкетами и страховкой. Полное сопровождение до результата.' }, uz: { t: 'Vizalar va hujjatlar', d: 'Shengen, anketa va sug‘urtada yordam beramiz. Natijagacha to‘liq hamrohlik.' } },
 ]
 

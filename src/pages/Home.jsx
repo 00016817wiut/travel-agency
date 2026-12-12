@@ -1,10 +1,13 @@
+import { lazy, Suspense } from 'react'
 import { Link } from 'react-router-dom'
 import { useLang, useBooking } from '../i18n'
-import { POPULAR, COUNTRIES, REVIEWS, WHY, CONTACTS } from '../data'
-import GlobeScene from '../components/GlobeScene'
+import { POPULAR, COUNTRIES, REVIEWS, WHY, CONTACTS, YEARS } from '../data'
 import CountryCard from '../components/CountryCard'
 import Reveal from '../components/Reveal'
 import SmartImg from '../components/SmartImg'
+
+// Three.js тяжёлый (~700 КБ) — грузим глобус отдельным чанком, чтобы текст появлялся сразу
+const GlobeScene = lazy(() => import('../components/GlobeScene'))
 
 export default function Home() {
   const { lang, t } = useLang()
@@ -27,14 +30,14 @@ export default function Home() {
               <Link to="/tours" className="btn btn-ghost">{t('cta.all')}</Link>
             </div>
             <div className="hero-stats">
-              <div className="b"><span className="n">15</span><span className="t">{t('stat.years')}</span></div>
+              <div className="b"><span className="n">{YEARS}</span><span className="t">{t('stat.years')}</span></div>
               <div className="b"><span className="n">50 000+</span><span className="t">{t('stat.clients')}</span></div>
               <div className="b"><span className="n">30+</span><span className="t">{t('stat.dest')}</span></div>
               <div className="b"><span className="n">4.9</span><span className="t">{t('stat.rating')}</span></div>
             </div>
           </div>
           <div className="hero-globe">
-            <GlobeScene />
+            <Suspense fallback={null}><GlobeScene /></Suspense>
           </div>
         </div>
       </section>
@@ -92,7 +95,7 @@ export default function Home() {
             <p>{lang === 'ru'
               ? 'Круизы по Средиземному морю и Персидскому заливу. Подберём каюту под ваш бюджет.'
               : "O'rta dengiz va Fors ko'rfazi bo'ylab kruizlar. Byudjetingizga mos kabinani tanlaymiz."}</p>
-            <button className="btn btn-gold" onClick={() => openBooking('turkey')}>{t('cta.book')}</button>
+            <button className="btn btn-gold" onClick={() => openBooking()}>{t('cta.book')}</button>
           </div>
         </Reveal>
       </section>

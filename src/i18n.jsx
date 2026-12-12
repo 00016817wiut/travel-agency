@@ -1,4 +1,5 @@
-import { createContext, useContext, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
+import { YEARS } from './data'
 
 const DICT = {
   ru: {
@@ -10,7 +11,7 @@ const DICT = {
     'stat.years': 'лет на рынке', 'stat.clients': 'счастливых туристов', 'stat.dest': 'направлений', 'stat.rating': 'средний рейтинг',
     'sec.popular': 'Популярные направления', 'sec.popular.sub': 'Проверенные маршруты этого сезона — с ценами и датами вылетов.',
     'sec.all': 'Все направления', 'sec.all.sub': 'Более 30 стран: Европа, Азия, Ближний Восток и морские круизы.',
-    'sec.why': 'Почему 360 Travel', 'sec.why.sub': '15 лет работаем так, чтобы вы возвращались снова.',
+    'sec.why': 'Почему 360 Travel', 'sec.why.sub': '{years} лет работаем так, чтобы вы возвращались снова.',
     'sec.reviews': 'Отзывы туристов', 'sec.reviews.sub': 'Реальные истории наших клиентов.',
     'sec.cruise': 'Морские круизы', 'cta.all': 'Смотреть все направления',
     'form.title': 'Заявка на подбор тура', 'form.name': 'Ваше имя', 'form.phone': 'Телефон',
@@ -32,7 +33,7 @@ const DICT = {
     'visa.consult': 'Консультация — 300 000 UZS (30 минут)',
     'visa.free.d': 'Для граждан Узбекистана доступен безвизовый въезд в эти страны. Правила могут меняться — уточняйте актуальные условия у менеджера.',
     'visa.order': 'Порядок работы', 'visa.s1': 'Консультация и оценка шансов', 'visa.s2': 'Подготовка анкеты и документов', 'visa.s3': 'Запись на подачу и тренировка собеседования', 'visa.s4': 'Сопровождение до получения визы',
-    'about.title': 'О компании 360 Travel', 'about.lead': 'Мы работаем на туристическом рынке с 2010 года. За это время помогли более 50 000 путешественникам — и почти половина возвращается к нам снова.',
+    'about.title': 'О компании 360 Travel', 'about.lead': 'Мы работаем на туристическом рынке с 2010 года. За это время помогли более чем 50 000 путешественников — и почти половина возвращается к нам снова.',
     'about.p1': 'Индивидуальный подход: квалифицированные менеджеры подбирают тур, отель и авиарейс с учётом всех пожеланий и возможностей клиентов.',
     'about.p2': 'Мы предоставляем информацию без преувеличений: честно рассказываем о плюсах и минусах каждого направления. Так мы заслужили доверие клиентов.',
     'contacts.title': 'Контакты', 'contacts.sub': 'Приезжайте в офис или напишите — ответим быстрее.',
@@ -50,7 +51,7 @@ const DICT = {
     'stat.years': 'yil bozorda', 'stat.clients': 'baxtli sayyoh', 'stat.dest': 'yo‘nalish', 'stat.rating': 'o‘rtacha reyting',
     'sec.popular': 'Mashhur yo‘nalishlar', 'sec.popular.sub': 'Bu mavsumning sinovdan o‘tgan marshrutlari — narx va uchish sanalari bilan.',
     'sec.all': 'Barcha yo‘nalishlar', 'sec.all.sub': "30 dan ortiq mamlakat: Yevropa, Osiyo, Yaqin Sharq va dengiz kruizlari.",
-    'sec.why': 'Nega 360 Travel', 'sec.why.sub': "15 yil shu tarzda ishlaymiz — mijozlar yana qaytib keladi.",
+    'sec.why': 'Nega 360 Travel', 'sec.why.sub': "{years} yil shu tarzda ishlaymiz — mijozlar yana qaytib keladi.",
     'sec.reviews': 'Sayyohlar fikrlari', 'sec.reviews.sub': 'Mijozlarimizning haqiqiy hikoyalari.',
     'sec.cruise': 'Dengiz kruizlari', 'cta.all': 'Barcha yo‘nalishlarni ko‘rish',
     'form.title': 'Tur tanlash uchun ariza', 'form.name': 'Ismingiz', 'form.phone': 'Telefon',
@@ -74,7 +75,7 @@ const DICT = {
     'visa.order': 'Ish tartibi', 'visa.s1': 'Maslahat va imkoniyatlarni baholash', 'visa.s2': 'Anketa va hujjatlarni tayyorlash', 'visa.s3': "Topshirishga yozilish va suhbatga tayyorlash", 'visa.s4': 'Viza olinguncha hamrohlik',
     'about.title': '360 Travel kompaniyasi haqida', 'about.lead': '2010-yildan buyon sayyohlik bozorida ishlaymiz. Bu vaqt ichida 50 000 dan ortiq sayyohga yordam berdik — ularning deyarli yarmi yana qaytadi.',
     'about.p1': 'Individual yondashuv: malakali menejerlar mijoz istaklari va imkoniyatlarini hisobga olib tur, mehmonxona va parvozni tanlaydi.',
-    'about.p2': "Ma'lumotni ko'paytirmasdan beramiz: har bir yo'nalishning ijobiy va salbiy tomonlarini halol aytemiz. Shu tufayli mijozlar ishonchini qozondik.",
+    'about.p2': "Ma'lumotni ko'paytirmasdan beramiz: har bir yo'nalishning ijobiy va salbiy tomonlarini halol aytamiz. Shu tufayli mijozlar ishonchini qozondik.",
     'contacts.title': 'Kontaktlar', 'contacts.sub': 'Ofisga keling yoki yozing — tez javob beramiz.',
     'contacts.address': 'Manzil', 'contacts.phone': 'Telefonlar', 'contacts.hours': 'Ish vaqti', 'contacts.hours.v': 'Du–Ju: 10:00–19:00 · Shan: 10:00–15:00', 'contacts.email': 'E-pochta', 'contacts.map': 'Xaritada biz',
     'footer.tag': "O'zbekistondan butun dunyo bo'ylab arzon turlar",
@@ -87,8 +88,14 @@ const LangCtx = createContext()
 const ModalCtx = createContext()
 
 export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState('ru')
-  const t = key => DICT[lang][key] ?? key
+  const [lang, setLang] = useState(() => {
+    try { return localStorage.getItem('lang') === 'uz' ? 'uz' : 'ru' } catch { return 'ru' }
+  })
+  useEffect(() => {
+    document.documentElement.lang = lang
+    try { localStorage.setItem('lang', lang) } catch { /* storage недоступен */ }
+  }, [lang])
+  const t = key => (DICT[lang][key] ?? key).replace('{years}', YEARS)
   return <LangCtx.Provider value={{ lang, setLang, t }}>{children}</LangCtx.Provider>
 }
 

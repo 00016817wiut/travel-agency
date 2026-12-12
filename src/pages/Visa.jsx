@@ -1,10 +1,11 @@
-import { useLang } from '../i18n'
+import { useLang, useBooking } from '../i18n'
 import { VISA_FREE, COUNTRIES } from '../data'
 import Reveal from '../components/Reveal'
 import { Link } from 'react-router-dom'
 
 export default function Visa() {
   const { lang, t } = useLang()
+  const { openBooking } = useBooking()
   const free = VISA_FREE.map(s => COUNTRIES.find(c => c.slug === s)).filter(Boolean)
   const steps = ['visa.s1', 'visa.s2', 'visa.s3', 'visa.s4']
 
@@ -22,7 +23,7 @@ export default function Visa() {
             <ol className="visa-steps">
               {steps.map((s, i) => <li key={s}><b>{i + 1}.</b> {t(s)}</li>)}
             </ol>
-            <Link to="/contacts" className="btn btn-gold">{t('cta.book')}</Link>
+            <button className="btn btn-gold" onClick={() => openBooking()}>{t('cta.book')}</button>
           </Reveal>
 
           <Reveal delay={120} className="visa-card">

@@ -1,14 +1,25 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLang, useBooking } from '../i18n'
 import { COUNTRIES, CONTACTS } from '../data'
 
+const isoDate = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10)
+
+// Обёртка: диалог монтируется заново при каждом открытии, поэтому форма и
+// состояние «отправлено» сбрасываются сами
 export default function BookingModal() {
-  const { lang, t } = useLang()
   const { booking, closeBooking } = useBooking()
+  if (!booking) return null
+  return <BookingDialog booking={booking} closeBooking={closeBooking} />
+}
+
+function BookingDialog({ booking, closeBooking }) {
+  const { lang, t } = useLang()
   const overlay = useRef(null)
+  const [sent, setSent] = useState(false)
+  const [from, setFrom] = useState('')
+  const today = isoDate(new Date())
 
   useEffect(() => {
-    if (!booking) return
     document.body.style.overflow = 'hidden'
     const onKey = e => e.key === 'Escape' && closeBooking()
     addEventListener('keydown', onKey)
@@ -16,14 +27,12 @@ export default function BookingModal() {
       document.body.style.overflow = ''
       removeEventListener('keydown', onKey)
     }
-  }, [booking, closeBooking])
-
-  if (!booking) return null
+  }, [closeBooking])
 
   const onSubmit = e => {
     e.preventDefault()
-    overlay.current.querySelector('.bm-form').style.display = 'none'
-    overlay.current.querySelector('.bm-success').style.display = 'block'
+    // TODO: отправка заявки на бэкенд (/api/lead → Telegram)
+    setSent(true)
   }
 
   return (
@@ -33,6 +42,7 @@ export default function BookingModal() {
           <svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
         </button>
 
+        {!sent ? (
         <form className="bm-form" onSubmit={onSubmit}>
           <h3>{t('form.title')}</h3>
           <div className="field">
@@ -55,11 +65,11 @@ export default function BookingModal() {
           <div className="bm-row">
             <div className="field">
               <label>{t('form.date')} — {t('form.from')}</label>
-              <input name="from" type="date" required />
+              <input name="from" type="date" min={today} value={from} onChange={e => setFrom(e.target.value)} required />
             </div>
             <div className="field">
               <label>{t('form.to')}</label>
-              <input name="to" type="date" required />
+              <input name="to" type="date" min={from || today} required />
             </div>
           </div>
           <div className="bm-row">
@@ -81,8 +91,8 @@ export default function BookingModal() {
           <button type="submit" className="btn btn-gold" style={{ marginTop: 6 }}>{t('form.send')}</button>
           <p className="form-note">{t('form.note')}</p>
         </form>
-
-        <div className="bm-success" style={{ display: 'none' }}>
+        ) : (
+        <div className="bm-success" style={{ display: 'block' }}>
           <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
             <circle cx="28" cy="28" r="26" stroke="#d4a24c" strokeWidth="3" />
             <path d="M17 29l8 8 14-16" stroke="#d4a24c" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -91,6 +101,7 @@ export default function BookingModal() {
           <p>{t('form.ok.text')}</p>
           <a className="btn btn-ghost" href={CONTACTS.tg} target="_blank" rel="noreferrer">{t('cta.tg')}</a>
         </div>
+        )}
       </div>
     </div>
   )

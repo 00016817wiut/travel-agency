@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { useLang } from '../i18n'
+import { useLang, useBooking } from '../i18n'
 import { COUNTRIES, REGIONS } from '../data'
 import CountryCard from '../components/CountryCard'
 import Reveal from '../components/Reveal'
 
 export default function Tours() {
   const { lang, t } = useLang()
+  const { openBooking } = useBooking()
   const [region, setRegion] = useState('asia')
 
   const list = COUNTRIES.filter(c => c.region === region)
@@ -41,7 +41,7 @@ export default function Tours() {
               ? 'Морские круизы по Средиземному морю и Персидскому заливу — от внутренних кают до люксов с балконом.'
               : "O'rta dengiz va Fors ko'rfazi bo'ylab kruizlar — ichki kabinadan balkonli lyuksagacha."}</p>
           </div>
-          <Link to="/contacts" className="btn btn-gold">{t('cta.book')}</Link>
+          <button className="btn btn-gold" onClick={() => openBooking()}>{t('cta.book')}</button>
         </Reveal>
       </div>
     </section>

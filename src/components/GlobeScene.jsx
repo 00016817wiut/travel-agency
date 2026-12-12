@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 
-const WATER_URL = 'https://unpkg.com/three-globe/example/img/earth-water.png'
-const COLOR_URL = 'https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg'
+// Текстуры лежат в public/textures (взяты из three-globe@2.31.0), чтобы не зависеть от CDN
+const WATER_URL = '/textures/earth-water.png'
+const COLOR_URL = '/textures/earth-blue-marble.jpg'
 
 function loadImage(src) {
   return new Promise((res, rej) => {
